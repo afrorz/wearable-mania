@@ -2,6 +2,7 @@
 title: "Even Realities「Even G2」はカメラの無い36gの表示メガネ、ビックカメラ・ヨドバシで99,800円から"
 slug: even-realities-g2-smart-glasses
 date: 2026-11-22
+checked: 2026-11-29
 part: face
 maker: Even Realities
 model: Even G2

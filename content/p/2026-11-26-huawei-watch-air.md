@@ -2,6 +2,7 @@
 title: "Huawei「WATCH Air」は厚さ6.9mm・27gのチタンの時計、心電図つきで中国で2,499元から"
 slug: huawei-watch-air
 date: 2026-11-26
+checked: 2026-11-29
 part: wrist
 maker: Huawei
 model: HUAWEI WATCH Air

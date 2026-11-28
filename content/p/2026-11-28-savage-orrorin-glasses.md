@@ -2,6 +2,7 @@
 title: "Savage「Orrorin Glasses」は45gで両目フルカラー表示と視線・指先の操作、本体799ドル・予約は29ドルから"
 slug: savage-orrorin-glasses
 date: 2026-11-28
+checked: 2026-11-29
 part: face
 maker: Savage Technology
 model: Orrorin Glasses
