@@ -1,7 +1,7 @@
 ---
 title: "Dainese「Smart GO」はスマホを電源にする780gのエアバッグベスト、胸と背中を守って349ユーロ"
 slug: dainese-smart-go
-date: 2026-11-28
+date: 2026-12-02
 part: body
 maker: Dainese
 model: Smart GO

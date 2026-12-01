@@ -6,5 +6,5 @@
 2. `img/<slug>/` があれば `content/img/` へ移す
 3. `python scripts/build.py` が通ってから push
 
-- 2026-11-26 に書いた XREAL 1 Pro+ と Raven Prism(12/1 の週に公開する。週3本の決まりのため)
-- 2026-11-28 に書いた Dainese Smart GO(服の1本目。12/1 の週の3本目)
+- 2026-11-26 に書いた XREAL 1 Pro+(12/4 に公開)と Raven Prism(12/6 に公開)。1本ずつ間をあけて出す(2026-12-02 本人)
+- 2026-11-30 に書いた Nirva(首の1本目。12/8 の週に出す)
