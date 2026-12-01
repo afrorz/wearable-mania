@@ -19,9 +19,9 @@ site:
 # もしもでこのサイトを新しく登録し、提携が通るまで空のまま(GT・充電沼の a_id を貼らない)。
 # 空のあいだは普通の検索ページへのリンクを出し、「広告を含みます」も出さない。
 affiliate:
-  rakuten: ""
+  rakuten: "https://af.moshimo.com/af/c/click?a_id=5930043&p_id=54&pc_id=54&pl_id=616&url={url}"  # 2026-12-01 もしもで Wearable Mania 用に発行(提携中を確かめた)
   amazon: "https://af.moshimo.com/af/c/click?a_id=5930474&p_id=170&pc_id=185&pl_id=4062&url={url}"  # 2026-12-01 もしもで Wearable Mania 用に承認・発行(どこでもリンク)
-  yahoo: ""
+  yahoo: "https://af.moshimo.com/af/c/click?a_id=5930476&p_id=1225&pc_id=1925&pl_id=18502&url={url}"  # 2026-12-01 もしもで Wearable Mania 用に発行(提携中を確かめた)
 
 # 部位。並び順がそのまま表示の順
 parts:
