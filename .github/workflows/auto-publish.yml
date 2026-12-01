@@ -1,0 +1,95 @@
+name: 下書きを1本公開
+
+# 月・水・金に、content/drafts/ の下書きを古い順に1本だけ公開する。
+# 2026-12-02 本人「1本ずつ出して」「公開してと言わなくても公開してほしい」「GT と同じにして」。
+# パソコンのアプリが閉じていても動くよう、GT と同じく GitHub Actions の上で Claude を動かす。
+on:
+  schedule:
+    # 19:00 UTC の日・火・木 = 04:00 JST の月・水・金。
+    # GitHub の定時実行は2〜3.5時間遅れるので、実際は朝6〜7時半ごろに出る。
+    - cron: "0 19 * * 0,2,4"
+  workflow_dispatch:
+
+concurrency:
+  group: content-push
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    permissions:
+      contents: write
+      actions: write      # 公開(deploy.yml)を呼ぶため。GITHUB_TOKEN の push では deploy が動かない
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+          cache: pip
+      - run: pip install -r requirements.txt
+
+      - name: 公開前の HEAD を記録
+        id: base
+        run: echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+      - name: Claude Code CLI を入れる
+        # GT と同じ。claude-code-action 内蔵のインストールが失敗を握りつぶすことがあるため自前で入れる
+        run: |
+          set -euo pipefail
+          mkdir -p "$HOME/.local/bin"
+          curl -fsSL https://claude.ai/install.sh | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+          "$HOME/.local/bin/claude" --version
+
+      - name: git の名前を設定
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+      - uses: anthropics/claude-code-action@v1
+        with:
+          claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
+          show_full_output: true
+          claude_args: |
+            --max-turns 120
+            --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Grep,Bash"
+          prompt: |
+            あなたは Wearable Mania(https://wearable.gadgetterminal.com)の編集担当です。
+            content/drafts/ の下書きを、古い順に**1本だけ**公開できる状態にして commit するのが仕事です。
+            push と公開はこのあとのステップが行うので、あなたは push しないこと。
+            本人から「公開してと言わなくても公開してほしい。1本ずつ出して」と頼まれています(2026-12-02)。
+
+            1. 日本時間の今日を `TZ=Asia/Tokyo date +%Y-%m-%d` で求める(以下 <TODAY>)。
+            2. CLAUDE.md、docs/WRITING.md、content/drafts/README.md を読む。
+            3. 週3本の決まり: <TODAY> を含む週(月〜日)に、content/p/ の front matter の date が
+               その週の記事がすでに3本あれば「今週は3本出したので休み」と出して終了する。
+            4. content/drafts/*.md のうち、ファイル名の日付がいちばん古い1本を選ぶ
+               (同じ日付なら README の一覧の順)。下書きが無ければ「下書きが無い」と出して終了する。
+            5. 公開の前に、その記事の sources と公式サイトを見直し、販売の状況・価格・発売日・
+               注文の受け付けが変わっていないかを確かめる。変わっていれば本文・price・get・jp を直す。
+               数字は公式と出典にある物だけ。円に換算しない。「技適なし」と断定しない。
+               発売中止など、出すべきでない事情があれば何も commit せず、理由を出して終了する。
+            6. content/drafts/README.md の手順で公開の形にする:
+               - date: を <TODAY> にし、ファイル名の日付も <TODAY> にして `git mv` で content/p/ へ移す
+               - content/drafts/img/<slug>/ があれば content/img/<slug>/ へ `git mv`
+               - README の一覧からその記事の行を消す
+            7. `python3 scripts/build.py` が通ることを確かめる。通らなければ直す。直せなければ
+               `git reset --hard` で戻し、理由を出して終了する。
+            8. 記事・画像・README だけを commit する。メッセージは日本語で
+               「<製品名> を公開する(月水金の自動公開)」。末尾に空行と
+               「Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>」を付ける。
+            9. 最後に、公開する記事の題名と、直した所があればその内容を短く出す。
+
+      - name: 新しい commit があれば push して公開する
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(git rev-parse HEAD)" = "${{ steps.base.outputs.sha }}" ]; then
+            echo "公開する物はありませんでした"
+            exit 0
+          fi
+          git push origin HEAD:main
+          gh workflow run deploy.yml --ref main
