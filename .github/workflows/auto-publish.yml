@@ -9,6 +9,11 @@ on:
     # GitHub の定時実行は2〜3.5時間遅れるので、実際は朝6〜7時半ごろに出る。
     - cron: "0 19 * * 0,2,4"
   workflow_dispatch:
+    inputs:
+      dry_run:
+        description: "試しの実行(どの下書きを選ぶかを出すだけで、何も変えない)"
+        type: boolean
+        default: false
 
 concurrency:
   group: content-push
@@ -50,6 +55,8 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
       - uses: anthropics/claude-code-action@v1
+        env:
+          DRY_RUN: ${{ github.event.inputs.dry_run }}
         with:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: true
@@ -62,6 +69,8 @@ jobs:
             push と公開はこのあとのステップが行うので、あなたは push しないこと。
             本人から「公開してと言わなくても公開してほしい。1本ずつ出して」と頼まれています(2026-12-02)。
 
+            0. `echo "$DRY_RUN"` が true なら試しの実行。手順4まで進めて、選んだ下書きと、
+               週の本数の数え方の結果を出して終了する。ファイルは何も変えない。
             1. 日本時間の今日を `TZ=Asia/Tokyo date +%Y-%m-%d` で求める(以下 <TODAY>)。
             2. CLAUDE.md、docs/WRITING.md、content/drafts/README.md を読む。
             3. 週3本の決まり: <TODAY> を含む週(月〜日)に、content/p/ の front matter の date が
