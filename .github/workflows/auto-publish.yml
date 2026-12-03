@@ -156,5 +156,6 @@ jobs:
             echo "公開する物はありませんでした"
             exit 0
           fi
-          git push origin HEAD:main
+          # claude-code-action が終わるときに checkout の認証を外すので、鍵を付けて push する
+          git push "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:main
           gh workflow run deploy.yml --ref main
