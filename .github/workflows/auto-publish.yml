@@ -81,6 +81,7 @@ jobs:
           claude_code_oauth_token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           show_full_output: true
           claude_args: |
+            --model claude-opus-5-5
             --max-turns 200
             --allowedTools "WebSearch,WebFetch,Read,Write,Edit,Glob,Grep,Bash"
           prompt: |
@@ -111,8 +112,12 @@ jobs:
                (2) content/drafts/*.md があれば、ファイル名の日付がいちばん古い1本(同じ日付なら README の一覧の順)を出す(手順6へ)。
                (3) どちらも無ければ、新しい製品を1本選んで書く(手順5→7へ)。
             5. 新しく書く製品を選ぶ。
-               - 候補は `_gt/data/digest/<TODAY>.md`(無ければ前日)のうちウェアラブルの物と、WebSearch で探した
-                 発表・発売から1か月ほどのウェアラブルの新製品。
+               - 候補は `_gt/data/digest/` の直近7日ぶんのうちウェアラブルの物と、WebSearch で探した
+                 発表・発売から1か月ほどのウェアラブルの新製品。WebSearch は部位ごと(スマートウォッチ・スマートリング・
+                 スマートグラス・AI ウェアラブル・スマートな服や靴・Kickstarter や Indiegogo のウェアラブル)に分けて
+                 最低6回は引き、候補を5つ以上並べてから選ぶ。
+               - 報道が1社だけでも、メーカー公式のページか発表資料で事実が確かめられれば書いてよい(本文で「◯◯ によると」
+                 と出所を書く)。公式で確かめられない数字は書かない。
                - WRITING.md の「載せる物」に合う物。**電子の機能(センサー・画面・通信・AI・新しい仕組み)が主役の
                  ウェアラブルガジェット**で、新しい技術・ギミック・数字で尖っている物を選ぶ。スマートウォッチ・
                  スマートリング・スマートグラス・AR/VR・AI ペンダント・センサーつきの服や靴・外骨格など。
