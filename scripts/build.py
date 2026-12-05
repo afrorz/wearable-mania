@@ -25,6 +25,31 @@ ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public"
 CFG = yaml.safe_load((ROOT / "config" / "site.yaml").read_text(encoding="utf-8"))
 SITE = CFG["site"]
+
+
+# 紹介リンク(rel に sponsored が付いた a)が押されたら、ページ・ストア・置き場所・商品を送る(2026-12-05〜 本人「入れる」)。
+# もしもの報告はサイト別までで、どのページのどの商品かが分からないため。GT の click_beacon と同じ作りで、
+# 受け口は x-poster の関数 gtClick(Origin でサイトを見分け、Firestore の siteClicks・siteClickDays に数える)。
+# 商品はリンク先の URL から取る(Amazon の探す言葉 k=・/dp/ の番号・楽天の探す言葉や商品ページ・Yahoo の p=)。
+# リンクの href は書き換えない(Amazon の規約で転送・偽装リンクを避ける)。site.yaml の click_beacon_url が空なら何も出さない。
+CLICK_BEACON_JS = r"""<script>(function(){var U=__URL__;
+function key(h){var u=h,i=h.search(/(url|a8ejpredirect)=http/);if(i>=0)u=h.slice(h.indexOf('http',i));
+for(var n=0;n<2;n++){try{u=decodeURIComponent(u)}catch(x){}}var m;
+if(m=u.match(/[?&]k=([^&#]+)/))return m[1].replace(/\+/g,' ');if(m=u.match(/\/dp\/([A-Z0-9]{10})/))return m[1];
+if(m=u.match(/search\/mall\/([^\/?#]+)/))return m[1].replace(/\+/g,' ');if(m=u.match(/[?&]p=([^&#]+)/))return m[1].replace(/\+/g,' ');
+if(m=u.match(/item\.rakuten\.co\.jp\/([^?#]+)/))return m[1];return u.replace(/^https?:\/\//,'').split(/[?#]/)[0];}
+function f(e){var a=e.target.closest&&e.target.closest('a[rel~="sponsored"]');if(!a||!navigator.sendBeacon)return;
+var h=a.href,d=h;try{d=decodeURIComponent(h)}catch(x){}
+var st=/amazon\./.test(d)?'amazon':/rakuten\./.test(d)?'rakuten':/yahoo\./.test(d)?'yahoo':'other';
+var wh=a.getAttribute('data-where')||'body';
+try{navigator.sendBeacon(U,JSON.stringify({p:location.pathname,s:st,w:String(wh).toLowerCase().replace(/[^a-z0-9-]/g,'-').slice(0,24),i:key(h).slice(0,120)}))}catch(x){}}
+document.addEventListener('click',f,true);document.addEventListener('auxclick',function(e){if(e.button===1)f(e)},true);
+})();</script>"""
+
+
+def click_beacon() -> str:
+    url = str(SITE.get("click_beacon_url") or "").strip()
+    return CLICK_BEACON_JS.replace("__URL__", json.dumps(url)) if url else ""
 PARTS = CFG["parts"]
 PART = {p["slug"]: p for p in PARTS}
 STATUS = CFG["status"]
@@ -196,6 +221,7 @@ def page(title: str, body: str, *, desc: str, path: str, og_image: str = "", jso
 <p><a href="/about/">このサイトの確かめ方</a><a href="/privacy/">プライバシーと広告</a><a href="https://gadgetterminal.com/">Gadget Terminal</a><a href="https://charge.gadgetterminal.com/">充電沼</a></p>
 <p>© {years} {E(SITE['author'])}</p></div></footer>
 {CLIP_JS}
+{click_beacon()}
 </body></html>"""
 
 
@@ -415,6 +441,8 @@ def static_page(name: str, path: str) -> None:
     ads += "<br>Amazonのアソシエイトとして、当メディアは適格販売により収入を得ています。"
     ana = ("Google アナリティクス(GA4)で、ページの閲覧と買うボタンが押された回数を数えています。Cookie を使いますが、個人を特定する情報は集めていません。"
            if SITE.get("analytics_id") else "")
+    if SITE.get("click_beacon_url"):  # 2026-12-05〜 紹介リンクのクリック計測(click_beacon)
+        ana += "紹介リンクが押されたときは、どのページのどの商品のリンクか(ページの場所・ストアの種類・リンク先の商品名)だけを運営者のサーバーに送り、回数を数えています。個人を特定する情報は送りません。"
     body = body.replace("{{ads}}", ads).replace("{{analytics}}", ana).replace("{{author}}", SITE["author"]).replace("{{contact}}", SITE["contact_email"])
     write(path, page(fm["title"], f'<div class="page"><h1>{E(fm["title"])}</h1>{markdown.markdown(body, extensions=["tables"])}</div>', desc=fm["summary"], path=path))
 

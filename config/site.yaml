@@ -9,6 +9,8 @@ site:
   copyright_from: 2026
   # GA4。本人がプロパティを新しく作って入れる(GT・充電沼の ID を流用しない)。空ならタグも説明も出ない
   analytics_id: "G-0HK4WYJQDT"
+  # 紹介リンクのクリック計測の受け口(x-poster の gtClick。2026-12-05〜)。空なら出さない
+  click_beacon_url: "https://asia-northeast1-tamakostock.cloudfunctions.net/gtClick"
   # トップの一番大きいカードは、動く映像(clip)のある記事のうち最新の物。映像のある記事が1本も無いときだけ、ここの slug を使う(空なら最新の1本)
   # 2026-11-22 本人「しばらく INMO GO3 を固定。ほかの新作で動画の動きがあれば、それを1つ目に出してよい」
   feature: inmo-go3-ai-smart-glasses
