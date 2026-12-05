@@ -2,7 +2,7 @@
 title: "シャープ「からだメイト Watch」は食べたカロリーを腕で推定する33gの時計、国内59,400円"
 slug: sharp-karadamate-watch-mh-w01
 date: 2026-11-24
-checked: 2026-11-29
+checked: 2026-12-06
 part: wrist
 maker: SHARP
 model: からだメイト Watch(MH-W01)

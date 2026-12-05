@@ -2,7 +2,7 @@
 title: "SamsungとGoogleのAIメガネ、Gentle MonsterとWarby Parkerの30種類で12月10日に米韓発売・395ドルから"
 slug: samsung-google-intelligent-eyewear
 date: 2026-11-22
-checked: 2026-11-29
+checked: 2026-12-06
 part: face
 maker: Samsung / Google
 model: Intelligent Eyewear(基準の構成は GGS002)

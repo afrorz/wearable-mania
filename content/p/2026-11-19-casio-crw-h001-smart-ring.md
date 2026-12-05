@@ -2,7 +2,7 @@
 title: "カシオ初のスマートリング「CRW-H001」は指輪サイズの液晶時計、心拍と体温を測って中国で1,990元"
 slug: casio-crw-h001-smart-ring
 date: 2026-11-19
-checked: 2026-11-29
+checked: 2026-12-06
 part: finger
 maker: Casio
 model: CRW-H001
