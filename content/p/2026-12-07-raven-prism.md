@@ -1,7 +1,7 @@
 ---
 title: "Raven Resonance「Raven Prism」は目で操作する Linux のメガネ、電池はつるごと差し替え・1,499ドル"
 slug: raven-prism
-date: 2026-11-26
+date: 2026-12-07
 part: face
 maker: Raven Resonance
 model: Raven Prism 1
