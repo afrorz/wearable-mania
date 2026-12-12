@@ -2,6 +2,7 @@
 title: "Natural Cycles「NC° Ring」は約2g・幅5.8mmの女性向け体温リング、電池は最大14日で避妊アプリの年額プランに付属"
 slug: natural-cycles-nc-ring
 date: 2026-12-09
+checked: 2026-12-13
 part: finger
 maker: Natural Cycles
 model: NC° Ring

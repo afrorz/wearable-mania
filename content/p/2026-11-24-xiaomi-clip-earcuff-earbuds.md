@@ -2,7 +2,7 @@
 title: "シャオミ初のイヤーカフ型イヤホン「Xiaomi Clip」は片耳5.5g・11mmドライバー、11月27日に国内19,800円"
 slug: xiaomi-clip-earcuff-earbuds
 date: 2026-11-24
-checked: 2026-12-06
+checked: 2026-12-13
 part: ear
 maker: Xiaomi
 model: Xiaomi Clip

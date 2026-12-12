@@ -2,6 +2,7 @@
 title: "Nothing「Ear (note)」は5m先の声を録るケースつきのイヤホン、ケースに最大53時間を保存して米国199ドル"
 slug: nothing-ear-note
 date: 2026-12-11
+checked: 2026-12-13
 part: ear
 maker: Nothing
 model: Ear (note)

@@ -3,7 +3,7 @@ title: "Huawei初の持続血糖測定器「Sense G1」は腕に貼って最長1
 slug: huawei-sense-g1-cgm
 date: 2026-11-19
 modified: 2026-11-25
-checked: 2026-12-06
+checked: 2026-12-13
 part: wrist
 maker: Huawei
 model: Sense G1(维感 G1、MAC-B10)

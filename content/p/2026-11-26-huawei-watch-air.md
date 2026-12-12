@@ -2,7 +2,8 @@
 title: "Huawei「WATCH Air」は厚さ6.9mm・27gのチタンの時計、心電図つきで中国で2,499元から"
 slug: huawei-watch-air
 date: 2026-11-26
-checked: 2026-12-06
+checked: 2026-12-13
+modified: 2026-12-13
 part: wrist
 maker: Huawei
 model: HUAWEI WATCH Air
@@ -11,16 +12,16 @@ thumbnail: https://consumer.huawei.com/content/dam/huawei-cbg-site/cn/mkt/pdp/we
 thumbnail_crop: [0, 40, 636, 570, 636]   # 銀とミラネーゼのモデルを枠いっぱいに見せる
 thumbnail_credit: Huawei 公式サイト(中国)
 price: "2,499元から(中国、掲載時点)。ミラネーゼのベルトは2,999元"
-status: china-only
-get: "中国で予約受付中、12月4日発売。2,499元から、ミラネーゼのベルトは2,999元(掲載時点)"
+status: overseas
+get: "中国で12月4日に発売、2,499元から(ミラネーゼのベルトは2,999元)。華為のグローバルサイトにも製品ページが出た。日本の公式サイトには無い(12/13 時点)"
 jp:
   giteki: {mark: q, text: "型番が公式に出ておらず、総務省の検索では見つからない(掲載時点)"}
-  buy: {mark: ng, text: "中国で12月4日発売。中国以外での発売は公式に出ていない"}
+  buy: {mark: ng, text: "中国で12月4日発売。華為のグローバルサイトにも製品ページが出たが、日本の公式サイトには無い(12/13 時点)"}
   app: {mark: q, text: "HUAWEI Health アプリで使う。iPhone(iOS 13 以上)にも対応。日本のアプリで使えるかは未確認"}
   lang: {mark: q, text: "中国版の本体の日本語表示は未確認"}
   health: {mark: q, text: "心電図・睡眠時無呼吸の検出がある。日本の医療機器の承認は未確認"}
   pay: {mark: q, text: "NFC の支払いに対応。日本の決済に使えるかの記載は無い"}
-  verdict: "いまは中国だけで、日本での発売は決まっていない。薄い時計が欲しいなら、国内で買える厚さ約9.3mmの WATCH FIT 4 Pro が近い"
+  verdict: "海外向けのページは出たが、日本での発売は決まっていない。薄い時計が欲しいなら、国内で買える厚さ約9.3mmの WATCH FIT 4 Pro が近い"
 specs:
   - ["大きさ", "43.1×39.2×6.9mm(6.9mm はセンサー部を除く)"]
   - ["重さ", "約27g(ベルトなし)"]
@@ -43,6 +44,9 @@ alternatives:
     image: https://consumer.huawei.com/dam/content/dam/huawei-cbg-site/common/mkt/pdp/wearables/watch-fit4-pro/list-green.png
     image_credit: "Huawei 公式サイト(日本)"
 sources:
+  - title: "HUAWEI WATCH Air"
+    url: "https://consumer.huawei.com/en/wearables/watch-air/"
+    publisher: "Huawei 公式サイト(グローバル)"
   - title: "HUAWEI WATCH Air"
     url: "https://consumer.huawei.com/cn/wearables/watch-air/"
     publisher: "Huawei 公式サイト(中国)"
@@ -109,7 +113,7 @@ HUAWEI WATCH Air は、厚さ6.9mmの本体に、心電図と5日もつ電池を
 
 ## 気になるところ
 
-- 中国以外での発売は公式に出ていない。華為のグローバルサイトにも製品のページが無い(掲載時点)
+- 華為のグローバルサイトに製品のページが出た。日本の公式サイトにはまだ無い(12/13 時点)
 - 冠動脈や血糖などの「研究」の機能は、別のアプリで申し込む中国向けの仕組みで、iPhone では使えない
 - 星閃を使う車のデジタルキーも、iPhone では使えない
 - 6.9mm はセンサーの出っ張りを除いた数字で、腕に当たる部分はもう少し厚い

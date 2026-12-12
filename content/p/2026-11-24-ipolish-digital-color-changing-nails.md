@@ -2,7 +2,7 @@
 title: "iPolish「デジタルネイル」はスマホで300色以上に変わる付け爪、ワンドに差して数秒・スターターキット95ドル"
 slug: ipolish-digital-color-changing-nails
 date: 2026-11-24
-checked: 2026-12-06
+checked: 2026-12-13
 part: finger
 maker: iPolish
 model: iPolish Starter Kit

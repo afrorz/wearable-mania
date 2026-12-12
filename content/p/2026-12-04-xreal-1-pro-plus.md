@@ -2,7 +2,7 @@
 title: "XREAL「1 Pro+」は最大1,200ニトに明るくしたメガネ型ディスプレイ、2D映像の3D化は60fps・国内84,980円"
 slug: xreal-1-pro-plus
 date: 2026-12-04
-checked: 2026-12-06
+checked: 2026-12-13
 part: face
 maker: XREAL
 model: XREAL 1 Pro+

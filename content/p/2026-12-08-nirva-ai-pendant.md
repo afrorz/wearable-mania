@@ -2,6 +2,7 @@
 title: "Nirva は着けた本人の声だけを聞く10gの AI ペンダント、1日の会話から日記と気分を記録・249ドル"
 slug: nirva-ai-pendant
 date: 2026-12-08
+checked: 2026-12-13
 part: neck
 maker: Nirva
 model: Nirva
