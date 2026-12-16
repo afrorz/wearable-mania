@@ -1,7 +1,7 @@
 ---
 title: "Xiaomi「AI Glasses Pro」は4K動画と視線の追跡を積んだAIメガネ、約42gで電池16時間・中国2,799元"
 slug: xiaomi-ai-glasses-pro
-date: 2026-12-15
+date: 2026-12-16
 part: face
 maker: Xiaomi
 model: Xiaomi AI Glasses Pro
