@@ -353,6 +353,52 @@ def parts_links() -> str:
         for p in PARTS) + "</div>"
 
 
+def product_name(p: dict) -> str:
+    mk, md = p.get("maker", ""), p.get("model", "")
+    return md if mk.lower() in md.lower() else f"{mk} {md}".strip() or p["title"]
+
+
+# JAPAN CHECK の6項目を、AI 検索と検索エンジンが読める Q&A にする。ページの表と同じ文だけを使う
+JP_QUESTIONS = {"giteki": "{n}は技適を取っている？", "buy": "{n}は日本で買える？", "app": "{n}のアプリは日本で使える？",
+                "health": "{n}の健康の機能は日本で使える？", "pay": "{n}の決済は日本で使える？", "lang": "{n}は日本語に対応している？"}
+
+
+def faq_ld(p: dict) -> dict:
+    n = product_name(p)
+    qa = []
+    for k, _ in JP_ROWS:
+        v = p["jp"].get(k)
+        if not v or not v.get("text"):
+            continue
+        qa.append({"@type": "Question", "name": JP_QUESTIONS[k].format(n=n),
+                   "acceptedAnswer": {"@type": "Answer", "text": f'{JUDGE[v["mark"]]}。{v["text"]}'}})
+    if p["jp"].get("verdict"):
+        qa.append({"@type": "Question", "name": f"{n}は日本で使える？",
+                   "acceptedAnswer": {"@type": "Answer", "text": p["jp"]["verdict"]}})
+    return {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": qa}
+
+
+def build_llms(posts: list[dict]) -> str:
+    """AI 向けのサイト案内(llmstxt.org の形)。人が読むページと同じ事実だけを並べる(2026-12-16)"""
+    out = [f"# {SITE['title']}({SITE['title_ja']})", "", f"> {SITE['description']}", "",
+           "1記事で1製品を扱います。どの記事にも「JAPAN CHECK」の欄があり、技適(総務省の技術基準適合証明等を受けた機器の検索で確かめる)・"
+           "国内で買えるか・アプリ・健康の機能・決済・言語の6項目に答えています。数字はメーカー公式と出典の記事にある物だけで、実機は使っていません。"
+           f"販売と技適は毎週確かめ直し、確かめた日を各記事に書いています。確かめ方は {BASE}/about/ にあります。", ""]
+    for pt in PARTS:
+        sub = [p for p in posts if p["part"] == pt["slug"]]
+        if not sub:
+            continue
+        out += [f"## {pt['name']}" + (f"({pt['sub']})" if pt["sub"] else ""), ""]
+        for p in sub:
+            line = f"- [{p['title']}]({BASE}/p/{p['slug']}/): {p['summary'].rstrip('。')}。販売: {STATUS[p['status']]}。"
+            if p["jp"].get("verdict"):
+                line += f"日本で: {p['jp']['verdict'].rstrip('。')}。"
+            out.append(line + f"(確かめた日 {max(p['checked'], p['modified'])})")
+        out.append("")
+    out += ["## このサイトについて", "", f"- [このサイトの確かめ方]({BASE}/about/)", f"- [プライバシーと広告]({BASE}/privacy/)", ""]
+    return "\n".join(out)
+
+
 def article(p: dict) -> str:
     part = PART[p["part"]]
     hero = ""
@@ -470,7 +516,12 @@ def main() -> None:
             '<p><span>腕・指・顔・耳につける新しいガジェットを1つずつ。</span><span>どれも<b>技適</b>と<b>日本で使えない機能</b>まで確かめています。</span></p></section>'
             + grid(home_order(posts), feature_first=True) + '<h2 class="sec">部位で<b>探す</b></h2>' + parts_links())
     write("/", page(SITE["title"], home, desc=SITE["description"], path="/",
-                    jsonld={"@context": "https://schema.org", "@type": "WebSite", "name": SITE["title"], "url": BASE + "/"}))
+                    jsonld=[{"@context": "https://schema.org", "@type": "WebSite", "name": SITE["title"], "alternateName": SITE["title_ja"],
+                             "url": BASE + "/", "description": SITE["description"], "inLanguage": "ja",
+                             "publisher": {"@type": "Organization", "name": SITE["author"]}},
+                            {"@context": "https://schema.org", "@type": "Organization", "name": SITE["title"], "url": BASE + "/",
+                             "logo": BASE + "/logo-mark.png", "parentOrganization": {"@type": "Organization", "name": SITE["author"]},
+                             "sameAs": ["https://gadgetterminal.com/", "https://charge.gadgetterminal.com/"]}]))
     for pt in PARTS:
         sub = [p for p in posts if p["part"] == pt["slug"]]
         name = pt["name"] + (f"({pt['sub']})" if pt["sub"] else "")
@@ -488,13 +539,16 @@ def main() -> None:
               "mainEntityOfPage": BASE + path}
         if p.get("thumbnail"):
             ld["image"] = [absurl(p["thumbnail"])]
+        # AI 検索が「何の製品の記事か」「どこから取った数字か」を拾えるように(2026-12-16 本人「AI検索対策したい」)
+        ld["about"] = {"@type": "Thing", "name": product_name(p)}
+        ld["citation"] = [{"@type": "CreativeWork", "name": s["title"], "url": s["url"]} for s in p["sources"]]
         part = PART[p["part"]]
         crumb = {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "ホーム", "item": BASE + "/"},
             {"@type": "ListItem", "position": 2, "name": part["name"], "item": f"{BASE}/part/{part['slug']}/"},
             {"@type": "ListItem", "position": 3, "name": p["title"]}]}
         write(path, page(p["title"], article(p) + related(p, posts), desc=p["summary"], path=path,
-                         og_image=absurl(p.get("thumbnail", "")), jsonld=[ld, crumb], og_type="article"))
+                         og_image=absurl(p.get("thumbnail", "")), jsonld=[ld, crumb, faq_ld(p)], og_type="article"))
     static_page("about", "/about/")
     static_page("privacy", "/privacy/")
     write("/404.html", page("ページが見つかりません", '<div class="page"><h1>ページが見つかりません</h1><p><a href="/">トップへ戻る</a></p></div>', desc="", path="/404.html", noindex=True))
@@ -509,6 +563,11 @@ def main() -> None:
     sm = "".join(f"<url><loc>{BASE}{u}</loc>" + (f"<lastmod>{mod[u]}</lastmod>" if u in mod else "") + "</url>" for u in urls)
     write("/sitemap.xml", f'<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">{sm}</urlset>')
     write("/robots.txt", f"User-agent: *\nAllow: /\nSitemap: {BASE}/sitemap.xml\n")
+    write("/llms.txt", build_llms(posts))
+    key_file = ROOT / ".indexnow-key"  # IndexNow(Bing など)が持ち主を確かめるための鍵。秘密ではなく、公開して使う物
+    if key_file.exists():
+        key = key_file.read_text(encoding="ascii").strip()
+        write(f"/{key}.txt", key)
     items = "".join(
         f"<item><title>{E(p['title'])}</title><link>{BASE}/p/{p['slug']}/</link><guid>{BASE}/p/{p['slug']}/</guid>"
         f"<pubDate>{dt.datetime.fromisoformat(p['date']).strftime('%a, %d %b %Y 06:00:00 +0900')}</pubDate><description>{E(p['summary'])}</description></item>"

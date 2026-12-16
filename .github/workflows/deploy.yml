@@ -39,3 +39,18 @@ jobs:
     steps:
       - id: deployment
         uses: actions/deploy-pages@v4
+
+  # 公開が終わってから Bing など(IndexNow)に新しい記事を知らせる。ChatGPT の検索は Bing の索引を使う(2026-12-16)。
+  # 公開の前に知らせると、古い中身を読まれるので必ず deploy のあと。失敗しても公開は巻き戻さない
+  notify:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - run: pip install PyYAML
+      - name: IndexNow に知らせる
+        run: python3 scripts/indexnow.py --days 2
+        continue-on-error: true
