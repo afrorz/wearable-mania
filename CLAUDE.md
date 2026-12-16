@@ -36,6 +36,7 @@ content/p/*.md(1記事1製品) → python scripts/build.py → public/ → git p
 ## 公開
 
 - `python scripts/build.py` が通ってから push してよい。push すると `deploy.yml` が数分で公開する
+- AI検索対策(2026-12-16 本人): build.py が llms.txt と、記事ごとに JAPAN CHECK の Q&A(FAQPage)・出典(citation)の構造化データを出す。公開のあと deploy.yml の notify が `scripts/indexnow.py` で Bing などに新しい記事を知らせる(鍵は `.indexnow-key`。公開して使う物で秘密ではない)
 - 住所は wearable.gadgetterminal.com(Cloudflare の CNAME → afrorz.github.io、プロキシ オフ)。手順は充電沼の `docs/subdomain-steps.md` と同じ
 
 ## コマンド(Windows)
