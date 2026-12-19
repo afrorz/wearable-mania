@@ -2,6 +2,7 @@
 title: "Honor「HONOR Life Watch H3」はベルトの気のうを小さなポンプでふくらませて血圧を測る時計、9日もって中国1,499元"
 slug: honor-life-watch-h3
 date: 2026-12-17
+checked: 2026-12-20
 part: wrist
 maker: Honor
 model: "HONOR Life Watch H3(中国名 HONOR Life腕式电子血压计)"

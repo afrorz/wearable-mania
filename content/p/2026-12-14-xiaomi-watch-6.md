@@ -2,6 +2,7 @@
 title: "Xiaomi「Xiaomi Watch 6」は指を2回つまむと電話に出る筋電センサーつきの時計、47gのチタンで中国2,499元"
 slug: xiaomi-watch-6
 date: 2026-12-14
+checked: 2026-12-20
 part: wrist
 maker: Xiaomi
 model: "Xiaomi Watch 6(M2609W1、eSIM 版 M2522W1)"

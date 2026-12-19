@@ -2,6 +2,7 @@
 title: "Lenovo 系の来酷「行者ONE」は1.8kgの外骨格、腰の左右のモーターが合わせて38N·mで歩きを助けて定価7,999元"
 slug: lecoo-xingzhe-one-exoskeleton
 date: 2026-12-18
+checked: 2026-12-20
 part: body
 maker: Lecoo(来酷)
 model: 来酷外骨骼机器人 行者ONE(YHIP-A)

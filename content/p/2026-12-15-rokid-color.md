@@ -2,6 +2,7 @@
 title: "Rokid「Rokid Color」は両目にフルカラー表示のAIメガネ、55gで指輪のジェスチャー操作・中国4,999元から"
 slug: rokid-color
 date: 2026-12-15
+checked: 2026-12-20
 part: face
 maker: Rokid
 model: Rokid Color
