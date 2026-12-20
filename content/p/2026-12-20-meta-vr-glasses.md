@@ -1,7 +1,7 @@
 ---
 title: "Meta「Meta VR Glasses」は約100gのメガネ型 VR、計算と電池をポケットのパックに分けて Quest 3 の5分の1の軽さ・1,299.99ドル"
 slug: meta-vr-glasses
-date: 2026-12-22
+date: 2026-12-20
 part: face
 maker: Meta
 model: Meta VR Glasses
