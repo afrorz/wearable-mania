@@ -19,7 +19,7 @@ content/p/*.md(1記事1製品) → python scripts/build.py → public/ → git p
 - 本数は平日に1本・週5本まで(2026-12-03 本人。前は週3本)
 - **記事は平日の朝に GitHub Actions `auto-publish.yml` が1本ずつ出す。** 下書き(content/drafts/)があれば古い順に確かめ直して出し、無ければ新しい製品を1本書いて出す(2026-12-02〜03 本人「公開してと言わなくても公開してほしい」「GT と同様に」)。本人の「公開して」は待たない。鍵は `CLAUDE_CODE_OAUTH_TOKEN`(本人が登録、1年で切れる)
 - **「日本で買えるか」と技適は、予定タスク `wearable-availability-check` が毎週日曜6時に全記事を確かめ直し、変わっていればそのまま公開する**(2026-11-28 本人 B案)。手順は `docs/AVAILABILITY.md`。変化が無ければ `checked:` だけ進める
-- もしもの GT・充電沼の a_id を貼らない。このサイトを新しく登録して、提携が通ったら `config/site.yaml` の `affiliate:` に入れる
+- GT・充電沼など他のサイト用の a_id を貼らない。楽天・Amazon・Yahoo は、このサイト用のもしものリンクを `config/site.yaml` の `affiliate:` に設定済み
 - 日本語版 GT・充電沼のファイルは変更しない(GT の `scripts/giteki.py` は読む・動かすだけ)
 
 ## 見た目(2026-11-19 「ガラス」に作り直し)
