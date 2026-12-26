@@ -2,6 +2,7 @@
 title: "MOA は耳の後ろに貼る AI のパッチ、ささやき声を肌の振動で拾って AI に話しかける・260ドル"
 slug: moa-ai-patch
 date: 2026-12-21
+checked: 2026-12-27
 part: ear
 maker: MOA Interfaces
 model: MOA

@@ -2,6 +2,7 @@
 title: "VIVIFoCAL「S1」は距離を測ってレンズを横に滑らせる自動ピントのメガネ、切り替え0.1秒未満・50g・Kickstarter で339ドル"
 slug: vivifocal-s1
 date: 2026-12-22
+checked: 2026-12-27
 modified: 2026-12-23
 part: face
 maker: VIVIFoCAL

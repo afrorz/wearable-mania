@@ -2,7 +2,8 @@
 title: "Rokid「Rokid Color」は両目にフルカラー表示のAIメガネ、55gで指輪のジェスチャー操作・中国4,999元から"
 slug: rokid-color
 date: 2026-12-15
-checked: 2026-12-20
+modified: 2026-12-27
+checked: 2026-12-27
 part: face
 maker: Rokid
 model: Rokid Color
@@ -16,15 +17,15 @@ clip:
   credit: "Rokid 公式サイトの動画"
   source: "https://global.rokid.com/pages/rokid-color"
 price: "4,999元(メモリ2GB)・5,499元(4GB)、指輪の Rokid Ring は1,699元。中国、掲載時点"
-get: "日本語の予告ページで発売の知らせを受け付け中。中国では2027年4月から順に出荷し、Kickstarter でも近く始まる(掲載時点)"
+get: "公式の予告ページ(英語)で発売の知らせを受け付け中。中国では2027年4月から順に出荷し、Kickstarter でも募集を始める予定(12/27 時点)"
 status: china-only
 jp:
   giteki: {mark: q, text: "Rokid の会社はほかの製品で技適を取っているが、Color は総務省の検索で見つからない(掲載時点)"}
-  buy: {mark: q, text: "日本向けの予告ページはあるが、国内の発売日と価格は未発表(掲載時点)"}
+  buy: {mark: q, text: "国内の発売日と価格は未発表。日本語の予告ページは無くなり、今は英語のページだけ(12/27 時点)"}
   app: {mark: q, text: "使うアプリと、日本のストアで使えるかは未発表"}
   lang: {mark: q, text: "公式の翻訳の画面に英語→日本語の例がある。本体の言語は未発表"}
   health: {mark: q, text: "指輪で心拍・体温・血中酸素・睡眠を測る(報道)。日本での扱いは未確認"}
-  verdict: "フルカラーを待つなら、日本語の予告ページで発売の知らせを受け取れる。いま国内で表示つきのメガネを使うなら、Rokid スマートAIグラスか Even G2 を選べる"
+  verdict: "フルカラーを待つなら、公式の予告ページ(英語)で発売の知らせを受け取れる。いま国内で表示つきのメガネを使うなら、Rokid スマートAIグラスか Even G2 を選べる"
 specs:
   - ["重さ", "55g(鼻あてを除く)。Notebookcheck は58g"]
   - ["表示", "両目にフルカラーの Micro-LED。光を作る部品は0.16cc、sRGB を100%覆う"]
@@ -49,8 +50,8 @@ alternatives:
     image_crop: [78, 236, 2108, 1928, 2190]
 sources:
   - title: "Rokid Color(発売の予告)"
-    url: "https://store.rokid.com/ja/pages/rokid-color-pre-launch"
-    publisher: "Rokid 公式ストア(日本語)"
+    url: "https://store.rokid.com/pages/rokid-color-pre-launch"
+    publisher: "Rokid 公式ストア(英語)"
   - title: "AI Glasses with Full-Color Display"
     url: "https://global.rokid.com/pages/rokid-color"
     publisher: "Rokid 公式サイト"
@@ -122,4 +123,4 @@ Rokid は同じ日に、緑の1色で表示する Rokid Glasses 2 も出した�
 
 中国の価格は、メモリ2GB の型が4,999元、4GB の型が5,499元で、色はブラックとべっこう。指輪の Rokid Ring は1,699元(掲載時点)。鳳凰網によると、出荷は2027年4月から順に始める。
 
-中国の外では、Rokid が12月9日に X で Kickstarter に近く出すと告げた。Wareable などによると、海外向けの型は CES 2027 で見せる。日本語の予告ページでは、発売の知らせをメールで受け取れる。
+中国の外では、Rokid が12月9日に X で Kickstarter に近く出すと告げた。Wareable などによると、海外向けの型は CES 2027 で見せる。公式の予告ページ(英語)では、発売の知らせをメールで受け取れる。

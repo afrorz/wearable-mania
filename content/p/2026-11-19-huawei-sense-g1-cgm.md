@@ -2,8 +2,8 @@
 title: "Huawei初の持続血糖測定器「Sense G1」は腕に貼って最長16日・1.5g、中国で12月11日発売の299元"
 slug: huawei-sense-g1-cgm
 date: 2026-11-19
-modified: 2026-11-25
-checked: 2026-12-20
+modified: 2026-12-27
+checked: 2026-12-27
 part: wrist
 maker: Huawei
 model: Sense G1(维感 G1、MAC-B10)
@@ -13,7 +13,7 @@ thumbnail_crop: [60, 0, 686, 522, 788]   # 写真なので枠いっぱいに見�
 thumbnail_credit: 华为商城(VMALL)
 price: "299元(センサー1本、中国の公式ストア、2027年1月31日までの限定価格。定価は329元、掲載時点)"
 status: china-only
-get: "中国の公式ストア VMALL で予約受付中、12月11日発売。センサー1本299元(2027年1月31日までの限定価格、定価329元)"
+get: "中国で12月11日に発売。公式ストア VMALL とファーウェイの店で、センサー1本299元(2027年1月31日までの限定価格、定価329元。12/27 時点)"
 jp:
   giteki: {mark: q, text: "型番 MAC-B10 は総務省の検索で見つからない(掲載時点)。Bluetooth を使う"}
   buy: {mark: q, text: "Huawei Japan からの国内発売の案内は見当たらない(掲載時点)"}
@@ -48,6 +48,9 @@ alternatives:
     image: /img/huawei-sense-g1-cgm/libre.webp
     image_credit: "アボット 公式サイト(日本)"
 sources:
+  - title: "Huawei Sense G1 CGM device kicks off its first sale"
+    url: "https://www.huaweicentral.com/huawei-sense-g1-cgm-device-kicks-off-its-first-sale/amp/"
+    publisher: "Huawei Central"
   - title: "华为维感 G1 智能健康监测设备 持续葡萄糖监测系统"
     url: "https://item.vmall.com/product/comdetail/index.html?prdId=10086919647144"
     publisher: "华为商城(VMALL)"

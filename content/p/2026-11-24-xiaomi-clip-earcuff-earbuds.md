@@ -2,7 +2,8 @@
 title: "シャオミ初のイヤーカフ型イヤホン「Xiaomi Clip」は片耳5.5g・11mmドライバー、11月27日に国内19,800円"
 slug: xiaomi-clip-earcuff-earbuds
 date: 2026-11-24
-checked: 2026-12-20
+modified: 2026-12-27
+checked: 2026-12-27
 part: ear
 maker: Xiaomi
 model: Xiaomi Clip
@@ -10,15 +11,15 @@ summary: "耳を挟んで着ける、耳をふさがないイヤホン。充電�
 thumbnail: "https://i02.appmifile.com/mi-com-product/fly-birds/xiaomi-clip/pc/bg-screen01-v2.jpg?thumb=1&w=1200&f=webp&q=85"
 thumbnail_crop: [530, 70, 1070, 520, 1200]   # 白い地の右にある左右のイヤホンだけを見せる
 thumbnail_credit: Xiaomi 公式サイト(日本)
-price: "19,800円(市場想定価格、税込、掲載時点)。12月7日までは早割で17,800円"
+price: "19,800円(日本の公式サイト、税込、12/27 時点)"
 status: japan
-get: "11月27日から国内で発売。19,800円(税込)で、12月7日までは早割の17,800円。Xiaomi Store・Amazon・楽天・Yahoo!ショッピングで買える"
+get: "国内で発売中。19,800円(税込、12/27 時点)で、Xiaomi Store・Amazon・楽天・Yahoo!ショッピングで買える"
 jp:
   giteki: {mark: ok, text: "シャオミの日本法人が国内で正規に販売。技適番号は未確認"}
   buy: {mark: ok, text: "11月27日から Xiaomi Store・公式サイト・Amazon・楽天・Yahoo!ショッピングで販売"}
   app: {mark: ok, text: "Xiaomi Earbuds アプリ(iOS・Android)。日本の公式サイトで案内している"}
   lang: {mark: q, text: "日本の公式サイトと仕様表は日本語。アプリの日本語表示は未確認"}
-  verdict: "国内で正規に買え、日本語の公式サイトとサポートがある。耳をふさがないイヤホンを2万円以下で選ぶなら候補になる。早割は12月7日まで"
+  verdict: "国内で正規に買え、日本語の公式サイトとサポートがある。耳をふさがないイヤホンを2万円以下で選ぶなら候補になる"
 specs:
   - ["形", "オープンイヤー型クリップ式の完全ワイヤレス(イヤーカフ型)"]
   - ["型番", "M2529E1"]

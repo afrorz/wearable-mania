@@ -2,7 +2,8 @@
 title: "シャープ「からだメイト Watch」は食べたカロリーを腕で推定する33gの時計、国内59,400円"
 slug: sharp-karadamate-watch-mh-w01
 date: 2026-11-24
-checked: 2026-12-20
+modified: 2026-12-27
+checked: 2026-12-27
 part: wrist
 maker: SHARP
 model: からだメイト Watch(MH-W01)
@@ -13,7 +14,7 @@ price: "59,400円(シャープ公式の COCORO STORE、税込、掲載時点)"
 status: japan
 get: "国内で発売中。COCORO STORE で59,400円(税込)、家電量販店や通信会社でも買える(掲載時点)"
 jp:
-  giteki: {mark: ok, text: "国内正規品(シャープ)。技適番号は未確認"}
+  giteki: {mark: ok, text: "技適あり(番号 217-252743、2026年6月に MH-W01 を追加)"}
   buy: {mark: ok, text: "7月9日発売。COCORO STORE・家電量販店・通信会社などで販売"}
   app: {mark: ok, text: "からだメイト アプリ(Android 14 以上・iOS 17 以上)。有料プランは月額600円"}
   lang: {mark: ok, text: "日本のメーカーの製品で、本体もアプリも日本語"}

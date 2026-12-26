@@ -2,7 +2,8 @@
 title: "Nothing「Ear (note)」は5m先の声を録るケースつきのイヤホン、ケースに最大53時間を保存して米国199ドル"
 slug: nothing-ear-note
 date: 2026-12-11
-checked: 2026-12-20
+modified: 2026-12-27
+checked: 2026-12-27
 part: ear
 maker: Nothing
 model: Ear (note)
@@ -11,7 +12,7 @@ thumbnail: "https://cdn.sanity.io/images/gtd4w1cq/production/628c151add8053ae69d
 thumbnail_credit: Nothing 公式サイト
 thumbnail_crop: [206, 128, 878, 688, 1080]
 price: "199ドル(米国)・179ポンド(英国)。どちらも Essential Unlimited 1年分つき(掲載時点)。日本の価格は未定"
-get: "米国と英国で12月15日に発売。公式サイトの順番待ちリストに登録した人から買える(掲載時点)。日本は価格と発売日が未定"
+get: "米国と英国で12月15日に発売。いまはどちらの公式サイトも品切れで、入荷の知らせを受け付けている(12/27 時点)。日本は価格と発売日が未定"
 status: overseas
 jp:
   giteki: {mark: q, text: "型番が出ておらず、総務省の検索で Ear (note) の登録は確かめられない(掲載時点)"}

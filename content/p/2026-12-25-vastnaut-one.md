@@ -2,6 +2,7 @@
 title: "Vastnaut One、腰と両ひざの4つのモーターで山歩きを助ける外骨格・1回の充電で20km、1,699ドル"
 slug: vastnaut-one
 date: 2026-12-25
+checked: 2026-12-27
 part: weird
 maker: Vastnaut
 model: "Vastnaut One(技適の型番 eFTK100A-H-S / eFTK100A-H-L)"

@@ -2,7 +2,7 @@
 title: "Snap「Specs」はスマホも配線も要らない単体のARメガネ、視野角51°・重さ134gで米国2,195ドル"
 slug: snap-specs
 date: 2026-12-10
-checked: 2026-12-20
+checked: 2026-12-27
 part: face
 maker: Snap
 model: Specs
