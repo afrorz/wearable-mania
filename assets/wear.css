@@ -126,12 +126,15 @@ figure.shot .cropbox{background:#fff;max-width:520px;margin:0 auto}
 .get{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin:16px 0 6px;padding:12px 16px;border-radius:18px;background:var(--glass);border:1px solid var(--edge);font-size:14.5px;line-height:1.7}
 .get b{font:500 11px "JetBrains Mono";letter-spacing:.08em;color:var(--sub)}
 .get span{flex:1 1 260px;font-weight:700}
+.get .jump{display:flex;flex-wrap:wrap;gap:4px 18px}
 .get a{font-size:13px;color:var(--sub);white-space:nowrap}
-#jp{scroll-margin-top:80px}
+#jp,#buy{scroll-margin-top:80px}
 .verdict{margin-top:8px;padding:12px 14px;border-radius:16px;background:#fff;font:700 14.5px/1.75 "Noto Sans JP"}
 .body h2,article>h2{font:900 19px/1.5 "Noto Sans JP";margin:32px 0 8px}
 .body p,.body li{color:#24343D}
 .body table{width:100%;border-collapse:collapse;font-size:14px;margin:8px 0 18px;background:var(--glass);border-radius:18px;overflow:hidden}
+.tw{overflow-x:auto;margin:8px 0 18px;border-radius:18px;-webkit-overflow-scrolling:touch}
+.tw table{margin:0}
 .body th,.body td{padding:9px 12px;text-align:left;vertical-align:top;border-bottom:1px solid rgba(14,27,36,.06)}
 .body thead th{font-weight:800;background:rgba(255,255,255,.5)}
 .body td:first-child{color:var(--sub);font-weight:500;white-space:nowrap}
@@ -152,6 +155,7 @@ figure.shot .cropbox{background:#fff;max-width:520px;margin:0 auto}
 .alt .aim span{font-size:10px;color:var(--sub);line-height:1.3}
 @media (max-width:560px){.alt.has-im{grid-template-columns:104px 1fr;gap:12px}.alt .aim img{width:104px;height:104px;padding:4px}.alt .aim .cropbox{width:104px;height:104px}}
 .src{font-size:13px;padding-left:1.2em}
+.src a{color:#0A5F55}
 .note{font-size:12px;color:var(--sub)}
 
 /* 固定ページ */
@@ -167,8 +171,16 @@ footer.site a{color:var(--sub);margin-right:14px}
 @media(max-width:980px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){
   .logo small{display:none}
-  .hd{padding:10px 16px;gap:10px}
-  header nav a{padding:4px 9px;font-size:12px}
+  /* 部位のメニューは2段目に置いて8個ぜんぶを見せる。下へ送るとロゴの段は隠れ、メニューだけ上に残る(2026-12-28) */
+  header.site{top:-35px}
+  .wrap.hd{flex-wrap:wrap;padding:6px 16px 5px;gap:6px}
+  .logo{height:26px}
+  header nav{width:100%;margin:0;padding:3px;gap:0;justify-content:space-between}
+  header nav a{padding:0 7px;font-size:12px;line-height:36px}
+  .get a{padding:8px 0}
+  .buy a,.alt .buy a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:6px 10px}
+  .src li{padding:5px 0}
+  footer.site a{display:inline-block;padding:8px 0}
   .wrap{padding:0 16px}
   .intro{flex-direction:column;align-items:flex-start;padding:8px 0 14px}
   .intro h1{font-size:40px}
@@ -188,6 +200,8 @@ footer.site a{color:var(--sub);margin-right:14px}
   .spec th,.spec td{display:block;width:100%}
   .spec th{padding-bottom:0;padding-left:14px;border-bottom:0}
 }
+@media(max-width:370px){header nav a{padding:0 5.5px}}
+@media(max-width:350px){header nav a{padding:0 3.5px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* 動く映像 */

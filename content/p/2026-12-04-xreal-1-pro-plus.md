@@ -7,7 +7,7 @@ part: face
 maker: XREAL
 model: XREAL 1 Pro+
 summary: "USB-C でスマホやゲーム機につなぐと、目の前に大きな画面が浮かぶメガネ。前の型 One Pro より明るくなり、2D映像を3Dにする機能も滑らかになった"
-thumbnail: https://resource.xreal.com/www-xreal-com/images/hebe/hebe-hero-bg-desktop.webp
+thumbnail: /img/xreal-1-pro-plus/hero.webp
 thumbnail_crop: [1000, 300, 3400, 2300, 4344]   # 光の帯の中に浮かぶメガネを枠いっぱいに見せる
 thumbnail_credit: XREAL 公式サイト(日本)
 price: "84,980円(税込、XREAL 公式ストア、掲載時点)"

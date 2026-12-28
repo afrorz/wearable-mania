@@ -39,7 +39,7 @@ alternatives:
   - name: "XREAL 1 Pro+"
     why: "スマホやゲーム機に USB-C でつなぎ、目の前に大きな画面を浮かべるメガネ。国内の公式ストアや家電量販店で84,980円(掲載時点)"
     query: "XREAL 1 Pro+"
-    image: "https://resource.xreal.com/www-xreal-com/images/hebe/hebe-hero-bg-desktop.webp"
+    image: "/img/xreal-1-pro-plus/hero.webp"
     image_credit: "XREAL 公式サイト(日本)"
     image_crop: [1000, 300, 3400, 2300, 4344]
 sources:

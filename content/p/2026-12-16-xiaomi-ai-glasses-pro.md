@@ -7,7 +7,7 @@ part: face
 maker: Xiaomi
 model: Xiaomi AI Glasses Pro
 summary: "画面は無く、カメラ・スピーカー・マイクと AI を詰めたメガネ。鼻あての小さなカメラで目の動きを読み、見ている物を AI に説明させる"
-thumbnail: "https://cdn.cnbj1.fds.api.mi-img.com/product-images/new-product-images/xiaomi-ai-glasses-pro_92285/images/design.png"
+thumbnail: "/img/xiaomi-ai-glasses-pro/design.webp"
 thumbnail_crop: [600, 60, 1900, 1143, 2560]
 thumbnail_credit: Xiaomi 公式サイト(中国)
 price: "2,799元(中国、掲載時点)"
@@ -70,7 +70,7 @@ Xiaomi AI Glasses Pro は、目の動きを読む AI メガネだ。鼻あての
 
 チップは2つで、Snapdragon AR1+ と、Bluetooth の音を受け持つ低消費電力の BES2800 に分けている。カメラのセンサーは1/2.76型で、4つの画素を1つにまとめて暗い所に強くした。公式サイトによると、取り込める光は前の型の Xiaomi AI Glasses より69%多い。写真は4096×3072で、動画は16:9 の4K 30fps まで撮れる。レンズは110°の超広角で、10°下を向けて付けている。TechNode はセンサーを5,000万画素としているが、公式サイトに画素数の記載は無い。
 
-![カメラの部品を分けて見せた図(公式サイトのイメージ画像)](https://cdn.cnbj1.fds.api.mi-img.com/product-images/new-product-images/xiaomi-ai-glasses-pro_92285/images/810.png "Xiaomi 公式サイト(中国)")
+![カメラの部品を分けて見せた図(公式サイトのイメージ画像)](/img/xiaomi-ai-glasses-pro/810.webp "Xiaomi 公式サイト(中国)")
 
 視線の追跡は、鼻あての左右にあるカメラが赤外線で両目を写して行う。TechNode などによると、1m 先でのずれは1.5°未満。右のつるには、周りを読み取る低消費電力のカメラ(AON)もある。ふだんは切れていて、本人が入れたときだけ動く。
 

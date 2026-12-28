@@ -32,6 +32,8 @@ specs:
   - ["通信", "Bluetooth、Wi-Fi"]
   - ["防水・温度", "10ATM(ダイビングには使えない)。動作温度 −30〜50℃"]
   - ["充電", "USB Type-C(ケーブルは付属しない)"]
+stores:
+  query: "COROS VERTIX 4"
 alternatives:
   - name: "Garmin fēnix 8 Sapphire AMOLED 47mm"
     why: "同じく LED フラッシュライト・スピーカーとマイク・サファイアの AMOLED を持ち、Suica にも対応する。電池はスマートウォッチモードで約16日"

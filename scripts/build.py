@@ -85,8 +85,12 @@ ICON = {
 JUDGE = {"ok": "使える", "q": "未確認", "ng": "使えない", "none": "機能なし"}
 SHORT = {"giteki": "技適", "buy": "国内販売", "app": "アプリ", "health": "健康", "pay": "決済", "lang": "言語"}
 
+# 書体は太さをまとめた形(400..900)で読むと CSS が軽い。media="print" で読み始め、届いたら効かせるので、最初の表示を待たせない(2026-12-28)
+FONT_CSS = ("https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400..900&family=Lexend:wght@200..800"
+            "&family=JetBrains+Mono:wght@500&display=swap")
 FONTS = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-         '<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Lexend:wght@200;600;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">')
+         f'<link href="{html.escape(FONT_CSS)}" rel="stylesheet" media="print" onload="this.media=\'all\'">'
+         f'<noscript><link href="{html.escape(FONT_CSS)}" rel="stylesheet"></noscript>')
 
 
 def fail(msg: str) -> None:
@@ -115,6 +119,16 @@ def figures(body: str) -> str:
             img = f'<img src="{url}" alt="{cap}" loading="lazy" referrerpolicy="no-referrer">'
         return f'<figure class="shot">{img}<figcaption>{cap}{cr}</figcaption></figure>'
     return re.sub(r"<p>(<img [^>]+>)</p>", one, body)
+
+
+def scroll_tables(body: str) -> str:
+    """列の多い比べ表は、ページごと横に動かさず、表の中だけを横に送れるようにする(スマホ、2026-12-28)"""
+    return body.replace("<table>", '<div class="tw" tabindex="0" role="region" aria-label="比べ表"><table>').replace("</table>", "</table></div>")
+
+
+def card_src(u: str) -> str:
+    """一覧のカードは小さいので、幅を選べる公式の画像(?width=1200)は小さいほうを出す"""
+    return re.sub(r"([?&]width=)1[0-9]{3}\b", r"\g<1>700", u)
 
 
 def load_posts() -> list[dict]:
@@ -147,7 +161,7 @@ def load_posts() -> list[dict]:
         fm["modified"] = str(fm.get("modified") or fm["date"])
         # checked: 週1の点検(wearable-availability-check)で販売・技適を確かめ直した日。変化が無ければ modified は動かさず、ここだけ進める
         fm["checked"] = str(fm.get("checked") or fm["modified"])
-        fm["body_html"] = figures(markdown.markdown(m.group(2), extensions=["tables"]))
+        fm["body_html"] = scroll_tables(figures(markdown.markdown(m.group(2), extensions=["tables"])))
         posts.append(fm)
     slugs = [p["slug"] for p in posts]
     if len(slugs) != len(set(slugs)):
@@ -310,7 +324,7 @@ def alt_image(a: dict) -> str:
 
 
 def card(p: dict, feat: bool = False) -> str:
-    img = (f'<img src="{E(p["thumbnail"])}" alt="{E(p.get("model") or p["title"])}"{focus(p)}{"" if feat else " loading=\"lazy\""} referrerpolicy="no-referrer">'
+    img = (f'<img src="{E(card_src(p["thumbnail"]))}" alt="{E(p.get("model") or p["title"])}"{focus(p)}{"" if feat else " loading=\"lazy\""} referrerpolicy="no-referrer">'
            if p.get("thumbnail") else f'<svg class="noimg" viewBox="0 0 24 24">{ICON.get(p["part"], "")}</svg>')
     if feat and p.get("thumbnail"):
         # 一番大きいカードは縦に長いので、切り出すと拡大されすぎる。写真全体を収め、余りは同じ写真をぼかして敷く
@@ -423,8 +437,9 @@ def article(p: dict) -> str:
     # (2026-11-28 本人「冒頭でいきなり買えないと書いてあると読者はどう思うか」。Orrorin で試し、同じ日に全記事へ)
     get, top_jp, after_jp = "", jp, ""
     if p.get("get"):
+        to_buy = '<a href="#buy">買えるところ ↓</a>' if (p.get("stores") or {}).get("query") else ""
         get = (f'<div class="get"><b>手に入れ方</b><span>{E(p["get"])}</span>'
-               f'<a href="#jp">JAPAN CHECK ↓</a></div>')
+               f'<div class="jump">{to_buy}<a href="#jp">JAPAN CHECK ↓</a></div></div>')
         top_jp, after_jp = "", jp
     specs = ""
     sp = list(p.get("specs") or [])
@@ -443,7 +458,7 @@ def article(p: dict) -> str:
                "image": st.get("image") or p.get("thumbnail"),
                "image_crop": st.get("image_crop") if st.get("image") else p.get("thumbnail_crop"),
                "image_credit": st.get("image_credit") if st.get("image") else p.get("thumbnail_credit", "")}
-        buy = ('<h2>買えるところ</h2>'
+        buy = ('<h2 id="buy">買えるところ</h2>'
                f'<div class="alt own{" has-im" if own["image"] else ""}">' + alt_image(own) +
                f'<div class="at"><b>{E(own["name"])}</b>' + (f'<p>{E(p["price"])}</p>' if p.get("price") else "") +
                buy_buttons(st["query"]) + "</div></div>")
