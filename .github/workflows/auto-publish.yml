@@ -168,5 +168,13 @@ jobs:
             exit 0
           fi
           # claude-code-action が終わるときに checkout の認証を外すので、鍵を付けて push する
-          git push "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git" HEAD:main
+          URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          # 書いている間に手元から push があると弾かれるので、送る直前に最新を取り込む(3回まで。12/23 に1本抜けた)
+          ok=""
+          for i in 1 2 3; do
+            git pull --rebase --autostash "$URL" main || { git rebase --abort || true; break; }
+            if git push "$URL" HEAD:main; then ok=1; break; fi
+            sleep 5
+          done
+          [ -n "$ok" ] || { echo "::error::push できませんでした"; exit 1; }
           gh workflow run deploy.yml --ref main
