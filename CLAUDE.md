@@ -1,7 +1,7 @@
 # Wearable Mania
 
 腕・指・顔・耳などにつけるウェアラブルガジェットの新製品を、1記事1製品で紹介するサイト(https://wearable.gadgetterminal.com)。
-2026-11-19 に本人と決めて始めた。Gadget Terminal(`media\GadgetTerminal`)・充電沼(`media\ChargeMania`)の姉妹サイト。運営は Star Platinum LLC。収益は紹介料(もしも経由の楽天・Amazon・Yahoo!ショッピング)。
+2026-11-19 に本人と決めて始めた。Gadget Terminal(`media\GadgetTerminal`)・充電沼(`media\ChargeMania`)の姉妹サイト。運営は ONOX LLC。収益は紹介料(もしも経由の楽天・Amazon・Yahoo!ショッピング)。
 
 ```
 content/p/*.md(1記事1製品) → python scripts/build.py → public/ → git push で GitHub Pages に公開

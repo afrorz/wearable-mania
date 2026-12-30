@@ -4,7 +4,7 @@ site:
   tagline: 技適と「日本で使えない機能」まで書きます。
   description: 腕・指・顔・耳につけるウェアラブルガジェットの新製品を1つずつ紹介するサイト。どの製品も、技適と日本で使えない機能(アプリ・健康の機能・決済・言語)まで確かめています。
   base_url: https://wearable.gadgetterminal.com
-  author: Star Platinum LLC
+  author: ONOX LLC
   contact_email: info@gadgetterminal.com
   copyright_from: 2026
   # GA4。本人がプロパティを新しく作って入れる(GT・充電沼の ID を流用しない)。空ならタグも説明も出ない
